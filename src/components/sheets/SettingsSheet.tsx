@@ -110,7 +110,10 @@ export function SettingsSheet() {
               return;
             }
             try {
-              localStorage.clear();
+              // Only this app's own keys: other apps on the same web address keep their saves.
+              Object.keys(localStorage)
+                .filter((k) => k.startsWith('cp.'))
+                .forEach((k) => localStorage.removeItem(k));
             } catch {
               /* ignore */
             }
